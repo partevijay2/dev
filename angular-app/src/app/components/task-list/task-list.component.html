@@ -1,0 +1,23 @@
+<div class="task-container">
+  <div class="task-header">
+    <h2>My Tasks</h2>
+    <div class="user-info">
+      <span>👤 {{ username }}</span>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </div>
+
+  <app-task-form (taskAdded)="onTaskAdded($event)"></app-task-form>
+
+  <ul *ngIf="tasks.length > 0; else noTasks">
+    <li *ngFor="let task of tasks" [class.completed]="task.completed">
+      <div class="task-content">
+        <input type="checkbox" [checked]="task.completed" disabled>
+        <span>{{ task.title }}</span>
+      </div>
+    </li>
+  </ul>
+  <ng-template #noTasks>
+    <p class="empty-state">No tasks yet. Add one above! 🎯</p>
+  </ng-template>
+</div>

@@ -1,0 +1,13 @@
+<div class="form-container">
+  <form (ngSubmit)="onSubmit()">
+    <input 
+      type="text" 
+      name="title" 
+      [(ngModel)]="newTaskTitle" 
+      placeholder="What do you need to do?" 
+      autocomplete="off"
+      required
+    >
+    <button type="submit" [disabled]="!newTaskTitle.trim()">Add Task</button>
+  </form>
+</div>
